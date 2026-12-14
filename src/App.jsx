@@ -32,12 +32,20 @@ const products = [
   },
   {
     id: 2,
-    name: 'High-Torque Motor Kit',
-    category: 'Performance',
-    price: 349,
-    badge: 'New',
-    rating: 4.9,
-    image: `${import.meta.env.BASE_URL}part-motor.svg`,
+    name: 'Yozma IN10 Footlocks',
+    category: 'Body',
+    price: 55,
+    image: `${import.meta.env.BASE_URL}yozma-in10-footlocks-chrome.png`,
+    variants: [
+      {
+        name: 'Chrome',
+        image: `${import.meta.env.BASE_URL}yozma-in10-footlocks-chrome.png`,
+      },
+      {
+        name: 'Black',
+        image: `${import.meta.env.BASE_URL}yozma-in10-footlocks-black.png`,
+      },
+    ],
   },
   {
     id: 3,
@@ -65,7 +73,7 @@ const products = [
   },
 ]
 
-const categories = ['All', 'Performance', 'Brakes', 'Wheels', 'Body']
+const categories = ['All', 'Brakes', 'Wheels', 'Body']
 
 function getCurrentPage() {
   const hash = window.location.hash.slice(1)
@@ -75,19 +83,31 @@ function getCurrentPage() {
   return productMatch ? `product:${productMatch[1]}` : 'home'
 }
 
+function getDefaultFinish(page) {
+  const productMatch = page.match(/^product:(\d+)$/)
+  const product = products.find(
+    (item) => item.id === Number(productMatch?.[1]),
+  )
+  return product?.variants?.[0]?.name ?? ''
+}
+
 function App() {
   const [currentPage, setCurrentPage] = useState(getCurrentPage)
   const [activeCategory, setActiveCategory] = useState('All')
   const [cart, setCart] = useState([])
   const [cartOpen, setCartOpen] = useState(false)
-  const [selectedFinish, setSelectedFinish] = useState('Black')
+  const [selectedFinish, setSelectedFinish] = useState(() =>
+    getDefaultFinish(getCurrentPage()),
+  )
   const [searchOpen, setSearchOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     const handlePageChange = () => {
-      setCurrentPage(getCurrentPage())
+      const page = getCurrentPage()
+      setCurrentPage(page)
+      setSelectedFinish(getDefaultFinish(page))
       setMenuOpen(false)
     }
 
