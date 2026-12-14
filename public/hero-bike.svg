@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
   <title id="title">Animated electric dirt bike</title>
-  <desc id="desc">A Surron-inspired electric off-road bike with knobby tires and moving wheels.</desc>
+  <desc id="desc">A side-profile electric off-road motorcycle with knobby tires, visible frame, battery, long fork, and moving wheels.</desc>
   <defs>
     <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#303236"/><stop offset="1" stop-color="#111214"/></linearGradient>
-    <linearGradient id="red" x2="1" y2="1"><stop stop-color="#f24b3d"/><stop offset="1" stop-color="#a91f1a"/></linearGradient>
-    <linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#e0e1e2"/><stop offset="1" stop-color="#666a6e"/></linearGradient>
-    <linearGradient id="battery" x2="0" y2="1"><stop stop-color="#45494d"/><stop offset="1" stop-color="#17191b"/></linearGradient>
+    <linearGradient id="red" x2="1" y2="1"><stop stop-color="#fa5144"/><stop offset="1" stop-color="#bd261f"/></linearGradient>
+    <linearGradient id="alloy" x2="0" y2="1"><stop stop-color="#d9dcde"/><stop offset="1" stop-color="#73777b"/></linearGradient>
+    <linearGradient id="battery" x2="0" y2="1"><stop stop-color="#44484c"/><stop offset="1" stop-color="#181a1c"/></linearGradient>
     <filter id="glow"><feGaussianBlur stdDeviation="10"/></filter>
   </defs>
   <rect width="1600" height="700" fill="url(#bg)"/>
@@ -15,77 +15,80 @@
   <ellipse cx="1150" cy="622" rx="480" ry="38" fill="#08090a" opacity=".8"/>
 
   <g id="bike">
-    <!-- Off-road tires, brake rotors, rims, and animated spokes -->
-    <g fill="#090a0b" stroke="#292b2e" stroke-width="22">
-      <circle cx="900" cy="515" r="112"/>
-      <circle cx="1400" cy="515" r="112"/>
+    <!-- Large dirt tires, block tread, spoke wheels, and rotors -->
+    <g fill="#090a0b" stroke="#26292c" stroke-width="20">
+      <circle cx="900" cy="515" r="105"/>
+      <circle cx="1400" cy="515" r="105"/>
     </g>
-    <g fill="none" stroke="#52565a" stroke-width="4" opacity=".9">
-      <path d="M900 394v-9m0 260v-9m-121-121h-9m260 0h-9m-202-86-7-7m184 184-7-7m0-170 7-7m-184 184 7-7"/>
-      <path d="M1400 394v-9m0 260v-9m-121-121h-9m260 0h-9m-202-86-7-7m184 184-7-7m0-170 7-7m-184 184 7-7"/>
+    <g fill="none" stroke="#55595d" stroke-width="5" stroke-linecap="square">
+      <path d="M900 403v-8m0 240v-8m-112-112h-8m240 0h-8m-190-79-6-6m170 170-6-6m0-158 6-6m-170 170 6-6"/>
+      <path d="M1400 403v-8m0 240v-8m-112-112h-8m240 0h-8m-190-79-6-6m170 170-6-6m0-158 6-6m-170 170 6-6"/>
     </g>
-    <g fill="#17191b" stroke="#9a9da0" stroke-width="5">
-      <circle cx="900" cy="515" r="75"/>
-      <circle cx="1400" cy="515" r="75"/>
+    <g fill="#16181a" stroke="#a2a5a8" stroke-width="5">
+      <circle cx="900" cy="515" r="72"/>
+      <circle cx="1400" cy="515" r="72"/>
     </g>
-    <g fill="none" stroke="#818589" stroke-width="4">
+    <g fill="none" stroke="#85898d" stroke-width="3">
       <g>
-        <path d="M900 440v150m-75-75h150m-53-53 106 106m0-106L822 568"/>
+        <path d="M900 443V587M828 515H972M849 464L951 566M951 464L849 566"/>
         <animateTransform attributeName="transform" type="rotate" from="0 900 515" to="360 900 515" dur="2.8s" repeatCount="indefinite"/>
       </g>
       <g>
-        <path d="M1400 440v150m-75-75h150m-53-53 106 106m0-106-106 106"/>
+        <path d="M1400 443V587M1328 515H1472M1349 464L1451 566M1451 464L1349 566"/>
         <animateTransform attributeName="transform" type="rotate" from="0 1400 515" to="360 1400 515" dur="2.8s" repeatCount="indefinite"/>
       </g>
     </g>
-    <g fill="none" stroke="#b3b5b7" stroke-width="4">
-      <circle cx="900" cy="515" r="51"/>
-      <circle cx="1400" cy="515" r="51"/>
+    <g fill="none" stroke="#babdc0" stroke-width="4">
+      <circle cx="900" cy="515" r="48"/>
+      <circle cx="1400" cy="515" r="48"/>
     </g>
-    <circle cx="900" cy="515" r="15" fill="#d0d1d2"/>
-    <circle cx="1400" cy="515" r="15" fill="#d0d1d2"/>
+    <circle cx="900" cy="515" r="14" fill="#d0d1d2"/>
+    <circle cx="1400" cy="515" r="14" fill="#d0d1d2"/>
 
-    <!-- Rear swingarm, frame rails, and long-travel suspension -->
-    <path d="M900 515L1114 435L1293 330L1400 515" fill="none" stroke="#55595d" stroke-width="19" stroke-linejoin="round"/>
-    <path d="M900 515L1114 435L1220 490L1400 515" fill="none" stroke="#121416" stroke-width="33" stroke-linejoin="round"/>
-    <path d="M1113 433L1066 300" fill="none" stroke="url(#alloy)" stroke-width="13"/>
-    <path d="M1103 345l21 8-20 8 21 8-20 8 21 8-20 8 21 8-20 8" fill="none" stroke="#ef3a2d" stroke-width="5"/>
-    <path d="M1278 329L1377 500" fill="none" stroke="url(#alloy)" stroke-width="17"/>
-    <path d="M1296 332L1394 502" fill="none" stroke="#55595d" stroke-width="8"/>
-    <path d="M1114 435L1228 477L1295 330" fill="none" stroke="#85898d" stroke-width="9"/>
-    <path d="M1120 445L1191 478" fill="none" stroke="#d4d5d6" stroke-width="5"/>
+    <!-- Frame triangle, rear swingarm, chain, and rear shock -->
+    <path d="M900 515L1110 434L1280 327L1400 515" fill="none" stroke="#777b7e" stroke-width="13" stroke-linejoin="round"/>
+    <path d="M900 515L1110 434L1190 478L1400 515" fill="none" stroke="#17191b" stroke-width="25" stroke-linejoin="round"/>
+    <path d="M900 515L1110 434L1190 478" fill="none" stroke="#9da0a2" stroke-width="4"/>
+    <path d="M1043 302L1110 434" fill="none" stroke="#b7babd" stroke-width="13"/>
+    <path d="M1050 319l17 7-14 8 18 7-14 8 18 7-14 8 18 7-14 8 17 7-14 8 17 7" fill="none" stroke="#ef4438" stroke-width="4"/>
+    <path d="M1190 478L1280 327L1400 515" fill="none" stroke="#4e5256" stroke-width="8" stroke-linejoin="round"/>
 
-    <!-- Rear fender and slim motocross saddle -->
-    <path d="M1040 299L1011 281L924 304L826 363L845 374L960 341L1049 333Z" fill="#24272a"/>
-    <path d="M1023 289L961 298L922 311" fill="none" stroke="#ef3a2d" stroke-width="7"/>
-    <path d="M1009 279L1054 254L1196 254L1250 272L1235 291L1094 296L1042 305Z" fill="#090a0b"/>
-    <path d="M1054 254L1197 254" fill="none" stroke="#6b6f73" stroke-width="5"/>
-    <path d="M1037 299L1103 357L1118 434" fill="none" stroke="#393d40" stroke-width="13"/>
-    <path d="M1202 289L1270 329" fill="none" stroke="#393d40" stroke-width="13"/>
+    <!-- Subframe and recognizable motocross seat -->
+    <path d="M1015 281L1090 350L1110 434M1194 286L1280 327" fill="none" stroke="#484c50" stroke-width="11" stroke-linejoin="round"/>
+    <path d="M1009 276L1044 255L1187 255L1235 270L1215 286L1085 291L1031 290Z" fill="#090a0b"/>
+    <path d="M1048 256L1188 256" fill="none" stroke="#686c70" stroke-width="4"/>
+    <path d="M1015 285L940 294L844 354L831 368L941 332L1037 314Z" fill="#24272a"/>
+    <path d="M988 293L940 302L857 351" fill="none" stroke="#ef3a2d" stroke-width="6"/>
 
-    <!-- Compact electric battery, motor, and angular side fairings -->
-    <path d="M1080 352L1150 314L1241 328L1280 371L1241 452L1165 483L1097 449Z" fill="url(#battery)" stroke="#73777b" stroke-width="5"/>
-    <path d="M1092 359L1154 323L1234 336L1264 371L1228 437L1161 463L1108 437Z" fill="#24282b"/>
-    <path d="M1072 350L1151 305L1221 311L1290 341L1251 365L1218 353L1172 389L1101 415L1059 390Z" fill="url(#red)"/>
-    <path d="M1059 390L1101 415L1172 389L1218 353L1251 365L1231 407L1176 451L1106 442Z" fill="#c52d25"/>
-    <path d="M1090 380L1159 346L1218 357L1171 399L1102 421Z" fill="#202326"/>
-    <path d="M1107 424L1169 402L1208 409L1170 444L1121 444Z" fill="#131517" stroke="#666a6d" stroke-width="4"/>
-    <path d="M1114 372L1160 348" fill="none" stroke="#ff7165" stroke-width="5"/>
-    <path d="M1128 455L1199 470" fill="none" stroke="#d2d3d4" stroke-width="6"/>
-    <path d="M1159 468L1170 480L1154 495L1134 489Z" fill="#777b7e"/>
-    <text x="1112" y="389" fill="#f3f3f3" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2" transform="rotate(-27 1112 389)">AMPED</text>
+    <!-- Compact battery enclosure and small electric motor -->
+    <path d="M1080 353L1151 326L1233 345L1251 397L1216 450L1134 456L1085 420Z" fill="url(#battery)" stroke="#85898d" stroke-width="4"/>
+    <path d="M1092 361L1155 338L1221 353L1237 394L1207 435L1141 440L1098 412Z" fill="#222629"/>
+    <path d="M1110 370L1160 350L1207 360L1218 391L1193 423L1149 428L1114 407Z" fill="#303438" stroke="#5d6266" stroke-width="3"/>
+    <path d="M1120 377L1161 360L1200 369" fill="none" stroke="#92979b" stroke-width="3"/>
+    <path d="M1107 416L1140 435L1131 460L1098 450Z" fill="#151719" stroke="#72767a" stroke-width="4"/>
+    <circle cx="1118" cy="440" r="14" fill="#2b2f32" stroke="#95999c" stroke-width="4"/>
 
-    <!-- Front number plate, headlamp, bars, and high front mudguard -->
-    <path d="M1262 321L1283 271L1335 257L1361 285L1322 328Z" fill="#202326" stroke="#75797d" stroke-width="4"/>
-    <path d="M1285 278L1328 266L1347 284L1301 299Z" fill="#e2e3e4"/>
-    <path d="M1320 320L1368 330L1471 370L1458 382L1353 357L1310 343Z" fill="url(#red)"/>
-    <path d="M1307 322L1335 284L1362 279" fill="none" stroke="#121416" stroke-width="14" stroke-linecap="round"/>
-    <path d="M1325 273L1368 258L1424 255" fill="none" stroke="#b8babd" stroke-width="9" stroke-linecap="round"/>
-    <path d="M1359 260L1393 258" fill="none" stroke="#17191b" stroke-width="12" stroke-linecap="round"/>
-    <path d="M1288 325L1377 494" fill="none" stroke="#d3d4d5" stroke-width="5" opacity=".85"/>
-    <path d="M1398 496L1421 501" fill="none" stroke="#d3d4d5" stroke-width="5" opacity=".85"/>
-    <path d="M1350 364L1398 380" fill="none" stroke="#fa594d" stroke-width="5"/>
+    <!-- Angular electric-bike side plastics and high rear fender -->
+    <path d="M1065 347L1126 314L1204 311L1270 337L1241 365L1207 354L1160 385L1095 414L1052 391Z" fill="url(#red)"/>
+    <path d="M1052 391L1095 414L1160 385L1207 354L1241 365L1225 399L1173 432L1101 421Z" fill="#c92d25"/>
+    <path d="M1084 362L1130 341L1173 351L1138 376L1095 393Z" fill="#222528"/>
+    <path d="M1089 359L1131 340" fill="none" stroke="#ff8278" stroke-width="4"/>
+    <path d="M1105 396L1165 369" fill="none" stroke="#25282b" stroke-width="5"/>
+    <text x="1092" y="379" fill="#f3f3f3" font-family="Arial,sans-serif" font-size="10" font-weight="700" letter-spacing="2" transform="rotate(-25 1092 379)">AMPED</text>
 
-    <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="1.4s" repeatCount="indefinite"/>
+    <!-- Steering head, fork tubes, front plate, lamp, handlebar, mudguard -->
+    <path d="M1262 326L1283 276L1332 259L1354 286L1315 333Z" fill="#202326" stroke="#72767a" stroke-width="4"/>
+    <path d="M1285 278L1323 265L1341 283L1300 299Z" fill="#f0f1f1"/>
+    <path d="M1278 329L1383 497" fill="none" stroke="url(#alloy)" stroke-width="17"/>
+    <path d="M1295 322L1401 493" fill="none" stroke="#6b7074" stroke-width="8"/>
+    <path d="M1287 330L1386 494" fill="none" stroke="#f0f1f1" stroke-width="3" opacity=".75"/>
+    <path d="M1305 276L1361 250L1421 248" fill="none" stroke="#aeb1b4" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1355 251L1390 250" fill="none" stroke="#111315" stroke-width="12" stroke-linecap="round"/>
+    <path d="M1320 335L1375 350L1472 377L1460 390L1366 367L1310 352Z" fill="url(#red)"/>
+    <path d="M1344 359L1408 376" fill="none" stroke="#ff7165" stroke-width="4"/>
+    <path d="M1268 332L1281 344" fill="none" stroke="#ef3a2d" stroke-width="6"/>
+    <circle cx="1361" cy="355" r="5" fill="#fff" opacity=".8"/>
+
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="1.5s" repeatCount="indefinite"/>
   </g>
 </svg>
