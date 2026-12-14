@@ -58,14 +58,19 @@ const products = [
 
 const categories = ['All', 'Performance', 'Brakes', 'Wheels', 'Body']
 
+function getCurrentPage() {
+  const hash = window.location.hash.slice(1)
+  if (hash === '/about') return 'about'
+
+  const productMatch = hash.match(/^\/product\/(\d+)$/)
+  return productMatch ? `product:${productMatch[1]}` : 'home'
+}
+
 function App() {
-  const [currentPage, setCurrentPage] = useState(() =>
-    window.location.hash === '#/about' ? 'about' : 'home',
-  )
+  const [currentPage, setCurrentPage] = useState(getCurrentPage)
   const [activeCategory, setActiveCategory] = useState('All')
   const [cart, setCart] = useState([])
   const [cartOpen, setCartOpen] = useState(false)
-  const [selectedProduct, setSelectedProduct] = useState(null)
   const [selectedFinish, setSelectedFinish] = useState('Black')
   const [searchOpen, setSearchOpen] = useState(false)
   const [search, setSearch] = useState('')
@@ -73,7 +78,7 @@ function App() {
 
   useEffect(() => {
     const handlePageChange = () => {
-      setCurrentPage(window.location.hash === '#/about' ? 'about' : 'home')
+      setCurrentPage(getCurrentPage())
       setMenuOpen(false)
     }
 
@@ -96,6 +101,13 @@ function App() {
   const cartTotal = cart.reduce(
     (total, item) => total + item.price * item.quantity,
     0,
+  )
+  const productPageId = currentPage.startsWith('product:')
+    ? Number(currentPage.slice('product:'.length))
+    : null
+  const currentProduct = products.find((product) => product.id === productPageId)
+  const selectedVariant = currentProduct?.variants?.find(
+    (variant) => variant.name === selectedFinish,
   )
 
   const addToCart = (product, variant = product.variants?.[0]) => {
@@ -121,13 +133,9 @@ function App() {
   }
 
   const openProduct = (product) => {
-    setSelectedProduct(product)
     setSelectedFinish(product.variants?.[0]?.name ?? '')
+    window.location.hash = `/product/${product.id}`
   }
-
-  const selectedVariant = selectedProduct?.variants?.find(
-    (variant) => variant.name === selectedFinish,
-  )
 
   const updateQuantity = (id, change) => {
     setCart((items) =>
@@ -158,7 +166,6 @@ function App() {
         </button>
         <a className="brand" href="#/" aria-label="ampedmotoparts home">
           <span className="brand-mark">AMPED</span>
-          <span className="brand-sub">MOTOPARTS</span>
         </a>
 
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
@@ -218,6 +225,53 @@ function App() {
                 blocksflyerben on youtube!
               </p>
             </article>
+          </section>
+        ) : currentProduct ? (
+          <section className="product-detail-page">
+            <nav className="product-breadcrumb" aria-label="Breadcrumb">
+              <a href="#shop">Shop</a>
+              <span aria-hidden="true">/</span>
+              <span>{currentProduct.name}</span>
+            </nav>
+            <div className="product-detail-layout">
+              <div className="product-detail-image">
+                <img
+                  src={selectedVariant?.image ?? currentProduct.image}
+                  alt={`${currentProduct.name}${selectedFinish ? ` - ${selectedFinish}` : ''}`}
+                />
+              </div>
+              <div className="product-detail-content">
+                <p className="eyebrow dark">{currentProduct.category}</p>
+                <h1>{currentProduct.name}</h1>
+                <strong className="product-detail-price">${currentProduct.price}</strong>
+                {currentProduct.variants && (
+                  <fieldset className="finish-options">
+                    <legend>Finish: <strong>{selectedFinish}</strong></legend>
+                    <div>
+                      {currentProduct.variants.map((variant) => (
+                        <button
+                          key={variant.name}
+                          className={selectedFinish === variant.name ? 'selected' : ''}
+                          aria-pressed={selectedFinish === variant.name}
+                          onClick={() => setSelectedFinish(variant.name)}
+                        >
+                          {variant.name}
+                        </button>
+                      ))}
+                    </div>
+                  </fieldset>
+                )}
+                <button
+                  className="checkout-button product-add-button"
+                  onClick={() => addToCart(currentProduct, selectedVariant)}
+                >
+                  Add to cart
+                </button>
+                <a className="text-link product-continue" href="#shop">
+                  Continue shopping <ArrowRight size={17} />
+                </a>
+              </div>
+            </div>
           </section>
         ) : (
           <>
@@ -349,64 +403,6 @@ function App() {
           </>
         )}
       </main>
-
-      {selectedProduct && (
-        <>
-          <button
-            className="product-modal-backdrop"
-            aria-label="Close product details"
-            onClick={() => setSelectedProduct(null)}
-          />
-          <section
-            className="product-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="product-modal-title"
-          >
-            <button
-              className="product-modal-close"
-              aria-label="Close product details"
-              onClick={() => setSelectedProduct(null)}
-            >
-              <X size={21} />
-            </button>
-            <div className="product-modal-image">
-              <img src={selectedVariant?.image ?? selectedProduct.image} alt={`${selectedProduct.name}${selectedFinish ? ` - ${selectedFinish}` : ''}`} />
-            </div>
-            <div className="product-modal-content">
-              <p className="eyebrow dark">{selectedProduct.category}</p>
-              <h2 id="product-modal-title">{selectedProduct.name}</h2>
-              <strong className="product-modal-price">${selectedProduct.price}</strong>
-              {selectedProduct.variants && (
-                <fieldset className="finish-options">
-                  <legend>Finish: <strong>{selectedFinish}</strong></legend>
-                  <div>
-                    {selectedProduct.variants.map((variant) => (
-                      <button
-                        key={variant.name}
-                        className={selectedFinish === variant.name ? 'selected' : ''}
-                        aria-pressed={selectedFinish === variant.name}
-                        onClick={() => setSelectedFinish(variant.name)}
-                      >
-                        {variant.name}
-                      </button>
-                    ))}
-                  </div>
-                </fieldset>
-              )}
-              <button
-                className="checkout-button product-add-button"
-                onClick={() => {
-                  addToCart(selectedProduct, selectedVariant)
-                  setSelectedProduct(null)
-                }}
-              >
-                Add to cart
-              </button>
-            </div>
-          </section>
-        </>
-      )}
 
       {cartOpen && (
         <>
