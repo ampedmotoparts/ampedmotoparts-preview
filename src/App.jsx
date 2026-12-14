@@ -177,14 +177,9 @@ function App() {
 
       <main>
         {currentPage === 'about' ? (
-          <section
-            className="about-page"
-            style={{
-              '--hero-image': `url("${import.meta.env.BASE_URL}hero-photo-hq.jpg")`,
-            }}
-          >
+          <section className="about-page">
             <article className="about-story">
-              <p className="eyebrow">AmpedMotoParts</p>
+              <p className="eyebrow dark">AmpedMotoParts</p>
               <h1>Our Story</h1>
               <p>
                 Founded by blocksflyerben in 2026, this is AmpedMotoParts. We
