@@ -36,14 +36,15 @@ const products = [
     category: 'Performance',
     price: 349,
     badge: 'New',
+    rating: 4.9,
     image: `${import.meta.env.BASE_URL}part-motor.svg`,
   },
   {
     id: 3,
-    name: 'Redline Brake Rotor',
+    name: 'Ultra Bee Brakes For Yozma IN10',
     category: 'Brakes',
-    price: 124,
-    image: `${import.meta.env.BASE_URL}part-brake.svg`,
+    price: 180,
+    image: `${import.meta.env.BASE_URL}yozma-ultra-bee-brakes.png`,
   },
   {
     id: 4,
@@ -52,6 +53,7 @@ const products = [
     price: 299,
     oldPrice: 329,
     badge: 'Sale',
+    rating: 4.9,
     image: `${import.meta.env.BASE_URL}part-rims.svg`,
   },
 ]
@@ -237,7 +239,11 @@ function App() {
               <div className="product-detail-image">
                 <img
                   src={selectedVariant?.image ?? currentProduct.image}
-                  alt={`${currentProduct.name}${selectedFinish ? ` - ${selectedFinish}` : ''}`}
+                  alt={
+                    selectedVariant
+                      ? `${currentProduct.name} - ${selectedVariant.name}`
+                      : currentProduct.name
+                  }
                 />
               </div>
               <div className="product-detail-content">
@@ -369,7 +375,7 @@ function App() {
                       <strong>${product.price}</strong>
                       {product.oldPrice && <del>${product.oldPrice}</del>}
                     </div>
-                    {product.id !== 1 && (
+                    {product.rating && (
                       <div className="rating" aria-label="4.9 out of 5 stars">
                         <Star size={13} fill="currentColor" /> 4.9
                       </div>
