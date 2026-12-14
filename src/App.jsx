@@ -253,7 +253,7 @@ function App() {
           <div className="feature-image">
             <img
               src={`${import.meta.env.BASE_URL}hero-bike.svg`}
-              alt="Animated Ultra Bee-inspired electric dirt bike with spinning wheels"
+              alt="Animated Surron-inspired electric dirt bike with knobby tires and spinning wheels"
             />
           </div>
           <div className="feature-content">
