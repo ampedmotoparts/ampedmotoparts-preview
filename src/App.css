@@ -173,7 +173,7 @@
   display: grid;
   place-items: center;
   padding: 72px 6%;
-  background: var(--cream);
+  background: var(--red);
 }
 
 .about-story {
@@ -193,8 +193,9 @@
 
 .about-story > p:last-child {
   margin: 0;
-  color: #555;
+  color: var(--ink);
   font-size: 16px;
+  font-weight: 400;
   line-height: 1.85;
 }
 
