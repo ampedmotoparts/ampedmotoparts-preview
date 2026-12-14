@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import {
   ArrowRight,
   ChevronDown,
@@ -51,12 +51,25 @@ const products = [
 const categories = ['All', 'Performance', 'Brakes', 'Wheels', 'Body']
 
 function App() {
+  const [currentPage, setCurrentPage] = useState(() =>
+    window.location.hash === '#/about' ? 'about' : 'home',
+  )
   const [activeCategory, setActiveCategory] = useState('All')
   const [cart, setCart] = useState([])
   const [cartOpen, setCartOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
+
+  useEffect(() => {
+    const handlePageChange = () => {
+      setCurrentPage(window.location.hash === '#/about' ? 'about' : 'home')
+      setMenuOpen(false)
+    }
+
+    window.addEventListener('hashchange', handlePageChange)
+    return () => window.removeEventListener('hashchange', handlePageChange)
+  }, [])
 
   const visibleProducts = useMemo(() => {
     return products.filter((product) => {
@@ -117,7 +130,7 @@ function App() {
         >
           {menuOpen ? <X size={22} /> : <Menu size={22} />}
         </button>
-        <a className="brand" href="#" aria-label="ampedmotoparts home">
+        <a className="brand" href="#/" aria-label="ampedmotoparts home">
           <span className="brand-mark">AMPED</span>
           <span className="brand-sub">MOTOPARTS</span>
         </a>
@@ -125,7 +138,7 @@ function App() {
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
           <a href="#shop">Shop <ChevronDown size={14} /></a>
           <a href="#parts">Parts</a>
-          <a href="#about">About</a>
+          <a href="#/about" aria-current={currentPage === 'about' ? 'page' : undefined}>About</a>
         </nav>
 
         <div className="header-actions">
@@ -163,10 +176,34 @@ function App() {
       </header>
 
       <main>
+        {currentPage === 'about' ? (
+          <section
+            className="about-page"
+            style={{
+              '--hero-image': `url("${import.meta.env.BASE_URL}hero-photo-hq.jpg")`,
+            }}
+          >
+            <article className="about-story">
+              <p className="eyebrow">AmpedMotoParts</p>
+              <h1>Our Story</h1>
+              <p>
+                Founded by blocksflyerben in 2026, this is AmpedMotoParts. We
+                started as a company trying to find a cheaper way for E-Moto
+                riders in the U.S to get modifications such as Front Plates,
+                Motor Covers, Tires, Brakes, and so much more. When I was
+                getting into the E-Moto scene, I noticed that parts for bikes
+                were way too expensive, so I started AmpedMotoParts as a cheaper
+                gateway into E-Moto mods. Hope you enjoy the products and sub to
+                blocksflyerben on youtube!
+              </p>
+            </article>
+          </section>
+        ) : (
+          <>
         <section
           className="hero"
           style={{
-            '--hero-image': `url("${import.meta.env.BASE_URL}hero-photo.png")`,
+            '--hero-image': `url("${import.meta.env.BASE_URL}hero-photo-hq.jpg")`,
           }}
         >
           <div className="hero-overlay" />
@@ -252,7 +289,7 @@ function App() {
         <section className="feature-section" id="parts">
           <div className="feature-image">
             <img
-              src={`${import.meta.env.BASE_URL}hero-photo.png`}
+              src={`${import.meta.env.BASE_URL}hero-photo-hq.jpg`}
               alt="Electric dirt bike parked on snow at sunset"
             />
           </div>
@@ -268,6 +305,8 @@ function App() {
             </a>
           </div>
         </section>
+          </>
+        )}
       </main>
 
       {cartOpen && (
