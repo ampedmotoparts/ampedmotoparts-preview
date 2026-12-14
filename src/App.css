@@ -162,8 +162,9 @@
   align-items: center;
   overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(10, 10, 10, 0.82) 0%, rgba(10, 10, 10, 0.18) 68%),
-    var(--hero-image) center 58% / cover;
+    linear-gradient(90deg, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.8) 40%, rgba(10, 10, 10, 0.25) 76%, rgba(10, 10, 10, 0.08) 100%),
+    var(--hero-image) right center / auto 100% no-repeat;
+  background-color: #111214;
   color: white;
 }
 

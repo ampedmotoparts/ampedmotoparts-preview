@@ -166,7 +166,7 @@ function App() {
         <section
           className="hero"
           style={{
-            '--hero-image': `url("${import.meta.env.BASE_URL}hero-bike.svg")`,
+            '--hero-image': `url("${import.meta.env.BASE_URL}hero-photo.png")`,
           }}
         >
           <div className="hero-overlay" />
@@ -252,8 +252,8 @@ function App() {
         <section className="feature-section" id="parts">
           <div className="feature-image">
             <img
-              src={`${import.meta.env.BASE_URL}hero-bike.svg`}
-              alt="Animated Surron-inspired electric dirt bike with knobby tires and spinning wheels"
+              src={`${import.meta.env.BASE_URL}hero-photo.png`}
+              alt="Electric dirt bike parked on snow at sunset"
             />
           </div>
           <div className="feature-content">
