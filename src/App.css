@@ -357,6 +357,12 @@
   background: var(--cream);
 }
 
+.brand-collection-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
 .brand-collection-card {
   min-height: 240px;
   display: flex;
@@ -429,6 +435,19 @@
   margin: 12px 0 0;
   color: #666;
   font-size: 14px;
+}
+
+.collection-empty {
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  background: white;
+  color: #666;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 .section-heading {
@@ -1080,6 +1099,10 @@
 
   .brand-collections {
     padding: 30px 6% 0;
+  }
+
+  .brand-collection-grid {
+    grid-template-columns: 1fr;
   }
 
   .brand-collection-card {

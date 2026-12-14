@@ -79,6 +79,7 @@ function getCurrentPage() {
   const hash = window.location.hash.slice(1)
   if (hash === '/about') return 'about'
   if (hash === '/brand/yozma') return 'brand:yozma'
+  if (hash === '/brand/eride-pro') return 'brand:eride-pro'
 
   const productMatch = hash.match(/^\/product\/(\d+)$/)
   return productMatch ? `product:${productMatch[1]}` : 'home'
@@ -332,6 +333,22 @@ function App() {
               addToCart={addToCart}
             />
           </section>
+        ) : currentPage === 'brand:eride-pro' ? (
+          <section className="collection-page">
+            <nav className="product-breadcrumb" aria-label="Breadcrumb">
+              <a href="#/">Home</a>
+              <span aria-hidden="true">/</span>
+              <span>E-Ride Pro</span>
+            </nav>
+            <div className="collection-heading">
+              <p className="eyebrow dark">Bike collection</p>
+              <h1>E-Ride Pro parts</h1>
+              <p>Parts and upgrades made for your E-Ride Pro.</p>
+            </div>
+            <div className="collection-empty">
+              <p>Parts coming soon.</p>
+            </div>
+          </section>
         ) : currentProduct ? (
           <section className="product-detail-page">
             <nav className="product-breadcrumb" aria-label="Breadcrumb">
@@ -419,15 +436,26 @@ function App() {
         </section>
 
         <section className="brand-collections" aria-label="Shop by bike">
-          <a className="brand-collection-card" href="#/brand/yozma">
-            <span className="brand-collection-copy">
-              <span className="eyebrow">Shop by bike</span>
-              <strong>YOZMA</strong>
-              <span className="brand-collection-link">
-                Explore Yozma parts <ArrowRight size={17} />
+          <div className="brand-collection-grid">
+            <a className="brand-collection-card" href="#/brand/yozma">
+              <span className="brand-collection-copy">
+                <span className="eyebrow">Shop by bike</span>
+                <strong>YOZMA</strong>
+                <span className="brand-collection-link">
+                  Explore Yozma parts <ArrowRight size={17} />
+                </span>
               </span>
-            </span>
-          </a>
+            </a>
+            <a className="brand-collection-card eride-pro-card" href="#/brand/eride-pro">
+              <span className="brand-collection-copy">
+                <span className="eyebrow">Shop by bike</span>
+                <strong>E-RIDE PRO</strong>
+                <span className="brand-collection-link">
+                  Explore E-Ride Pro parts <ArrowRight size={17} />
+                </span>
+              </span>
+            </a>
+          </div>
         </section>
 
         <section className="shop-section" id="shop">
