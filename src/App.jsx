@@ -71,6 +71,13 @@ const products = [
       },
     ],
   },
+  {
+    id: 5,
+    name: 'Ultra Bee OEM Brakes For E-Ride Pro',
+    category: 'Brakes',
+    price: 250,
+    image: `${import.meta.env.BASE_URL}eride-pro-ultra-bee-oem-brakes.png`,
+  },
 ]
 
 const categories = ['All', 'Brakes', 'Wheels', 'Body']
@@ -184,6 +191,9 @@ function App() {
   }, [activeCategory, search])
   const yozmaProducts = products.filter((product) =>
     product.name.toLowerCase().includes('yozma'),
+  )
+  const erideProProducts = products.filter((product) =>
+    product.name.toLowerCase().includes('e-ride pro'),
   )
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0)
@@ -345,9 +355,11 @@ function App() {
               <h1>E-Ride Pro parts</h1>
               <p>Parts and upgrades made for your E-Ride Pro.</p>
             </div>
-            <div className="collection-empty">
-              <p>Parts coming soon.</p>
-            </div>
+            <ProductGrid
+              products={erideProProducts}
+              openProduct={openProduct}
+              addToCart={addToCart}
+            />
           </section>
         ) : currentProduct ? (
           <section className="product-detail-page">
