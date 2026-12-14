@@ -15,12 +15,20 @@ import './App.css'
 const products = [
   {
     id: 1,
-    name: 'Carbon Fiber Fender',
+    name: 'Metal Motor Cover For Yozma',
     category: 'Body',
-    price: 89,
-    oldPrice: 109,
-    badge: 'Bestseller',
-    image: `${import.meta.env.BASE_URL}part-carbon.svg`,
+    price: 30,
+    image: `${import.meta.env.BASE_URL}yozma-motor-cover-black.png`,
+    variants: [
+      {
+        name: 'Black',
+        image: `${import.meta.env.BASE_URL}yozma-motor-cover-black.png`,
+      },
+      {
+        name: 'Chrome',
+        image: `${import.meta.env.BASE_URL}yozma-motor-cover-chrome.png`,
+      },
+    ],
   },
   {
     id: 2,
@@ -57,6 +65,8 @@ function App() {
   const [activeCategory, setActiveCategory] = useState('All')
   const [cart, setCart] = useState([])
   const [cartOpen, setCartOpen] = useState(false)
+  const [selectedProduct, setSelectedProduct] = useState(null)
+  const [selectedFinish, setSelectedFinish] = useState('Black')
   const [searchOpen, setSearchOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [menuOpen, setMenuOpen] = useState(false)
@@ -88,20 +98,36 @@ function App() {
     0,
   )
 
-  const addToCart = (product) => {
+  const addToCart = (product, variant = product.variants?.[0]) => {
+    const cartItem = {
+      ...product,
+      id: variant ? `${product.id}-${variant.name}` : product.id,
+      image: variant?.image ?? product.image,
+      variantName: variant?.name,
+    }
+
     setCart((items) => {
-      const existing = items.find((item) => item.id === product.id)
+      const existing = items.find((item) => item.id === cartItem.id)
       if (existing) {
         return items.map((item) =>
-          item.id === product.id
+          item.id === cartItem.id
             ? { ...item, quantity: item.quantity + 1 }
             : item,
         )
       }
-      return [...items, { ...product, quantity: 1 }]
+      return [...items, { ...cartItem, quantity: 1 }]
     })
     setCartOpen(true)
   }
+
+  const openProduct = (product) => {
+    setSelectedProduct(product)
+    setSelectedFinish(product.variants?.[0]?.name ?? '')
+  }
+
+  const selectedVariant = selectedProduct?.variants?.find(
+    (variant) => variant.name === selectedFinish,
+  )
 
   const updateQuantity = (id, change) => {
     setCart((items) =>
@@ -252,9 +278,15 @@ function App() {
           <div className="product-grid">
             {visibleProducts.map((product) => (
               <article className="product-card" key={product.id}>
-                <div className="product-image">
-                  {product.badge && <span className="badge">{product.badge}</span>}
-                  <img src={product.image} alt={product.name} />
+                <div className="product-media">
+                  <button
+                    className="product-image"
+                    aria-label={`View ${product.name}`}
+                    onClick={() => openProduct(product)}
+                  >
+                    {product.badge && <span className="badge">{product.badge}</span>}
+                    <img src={product.image} alt="" />
+                  </button>
                   <button
                     className="quick-add"
                     aria-label={`Add ${product.name} to cart`}
@@ -263,7 +295,19 @@ function App() {
                     <Plus size={20} />
                   </button>
                 </div>
-                <div className="product-info">
+                <div
+                  className="product-info"
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`View ${product.name}`}
+                  onClick={() => openProduct(product)}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter' || event.key === ' ') {
+                      event.preventDefault()
+                      openProduct(product)
+                    }
+                  }}
+                >
                   <p>{product.category}</p>
                   <h3>{product.name}</h3>
                   <div className="product-bottom">
@@ -271,9 +315,11 @@ function App() {
                       <strong>${product.price}</strong>
                       {product.oldPrice && <del>${product.oldPrice}</del>}
                     </div>
-                    <div className="rating" aria-label="4.9 out of 5 stars">
-                      <Star size={13} fill="currentColor" /> 4.9
-                    </div>
+                    {product.id !== 1 && (
+                      <div className="rating" aria-label="4.9 out of 5 stars">
+                        <Star size={13} fill="currentColor" /> 4.9
+                      </div>
+                    )}
                   </div>
                 </div>
               </article>
@@ -304,6 +350,64 @@ function App() {
         )}
       </main>
 
+      {selectedProduct && (
+        <>
+          <button
+            className="product-modal-backdrop"
+            aria-label="Close product details"
+            onClick={() => setSelectedProduct(null)}
+          />
+          <section
+            className="product-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="product-modal-title"
+          >
+            <button
+              className="product-modal-close"
+              aria-label="Close product details"
+              onClick={() => setSelectedProduct(null)}
+            >
+              <X size={21} />
+            </button>
+            <div className="product-modal-image">
+              <img src={selectedVariant?.image ?? selectedProduct.image} alt={`${selectedProduct.name}${selectedFinish ? ` - ${selectedFinish}` : ''}`} />
+            </div>
+            <div className="product-modal-content">
+              <p className="eyebrow dark">{selectedProduct.category}</p>
+              <h2 id="product-modal-title">{selectedProduct.name}</h2>
+              <strong className="product-modal-price">${selectedProduct.price}</strong>
+              {selectedProduct.variants && (
+                <fieldset className="finish-options">
+                  <legend>Finish: <strong>{selectedFinish}</strong></legend>
+                  <div>
+                    {selectedProduct.variants.map((variant) => (
+                      <button
+                        key={variant.name}
+                        className={selectedFinish === variant.name ? 'selected' : ''}
+                        aria-pressed={selectedFinish === variant.name}
+                        onClick={() => setSelectedFinish(variant.name)}
+                      >
+                        {variant.name}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+              )}
+              <button
+                className="checkout-button product-add-button"
+                onClick={() => {
+                  addToCart(selectedProduct, selectedVariant)
+                  setSelectedProduct(null)
+                }}
+              >
+                Add to cart
+              </button>
+            </div>
+          </section>
+        </>
+      )}
+
       {cartOpen && (
         <>
           <button
@@ -332,6 +436,9 @@ function App() {
                     <div className="cart-item-details">
                       <p>{item.category}</p>
                       <h3>{item.name}</h3>
+                      {item.variantName && (
+                        <p className="cart-item-variant">{item.variantName} finish</p>
+                      )}
                       <strong>${item.price}</strong>
                       <div className="quantity">
                         <button onClick={() => updateQuantity(item.id, -1)}>
