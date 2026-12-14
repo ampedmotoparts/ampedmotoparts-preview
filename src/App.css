@@ -352,8 +352,103 @@
   font-size: 12px;
 }
 
+.brand-collections {
+  padding: 48px 5% 0;
+  background: var(--cream);
+}
+
+.brand-collection-card {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: #17191b;
+  color: white;
+}
+
+.brand-collection-card > img {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  inset: 0;
+  object-fit: cover;
+  object-position: center 42%;
+  transition: transform 450ms ease;
+}
+
+.brand-collection-card:hover > img {
+  transform: scale(1.025);
+}
+
+.brand-collection-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0.88), rgba(10, 10, 10, 0.52) 48%, rgba(10, 10, 10, 0.08));
+}
+
+.brand-collection-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  z-index: 1;
+  padding: 34px clamp(24px, 6vw, 80px);
+}
+
+.brand-collection-copy .eyebrow {
+  margin-bottom: 10px;
+}
+
+.brand-collection-copy > strong {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(48px, 7vw, 78px);
+  font-weight: 800;
+  font-style: italic;
+  line-height: 0.95;
+}
+
+.brand-collection-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
 .shop-section {
   padding: 84px 5% 100px;
+}
+
+.collection-page {
+  max-width: 1440px;
+  min-height: calc(100vh - 108px);
+  margin: 0 auto;
+  padding: 38px 5% 90px;
+}
+
+.collection-heading {
+  margin: 44px 0 34px;
+}
+
+.collection-heading h1 {
+  margin: 0;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(48px, 7vw, 72px);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.collection-heading > p:last-child {
+  margin: 12px 0 0;
+  color: #666;
+  font-size: 14px;
 }
 
 .section-heading {
@@ -927,6 +1022,10 @@
   .product-detail-layout {
     gap: 32px;
   }
+
+  .brand-collection-card {
+    min-height: 210px;
+  }
 }
 
 @media (max-width: 600px) {
@@ -999,8 +1098,33 @@
     border-bottom: 0;
   }
 
+  .brand-collections {
+    padding: 30px 6% 0;
+  }
+
+  .brand-collection-card {
+    min-height: 190px;
+  }
+
+  .brand-collection-shade {
+    background: linear-gradient(90deg, rgba(10, 10, 10, 0.83), rgba(10, 10, 10, 0.34));
+  }
+
+  .brand-collection-copy {
+    padding: 26px 22px;
+  }
+
   .shop-section {
     padding: 58px 6% 70px;
+  }
+
+  .collection-page {
+    min-height: calc(100vh - 94px);
+    padding: 28px 6% 60px;
+  }
+
+  .collection-heading {
+    margin: 34px 0 25px;
   }
 
   .section-heading h2 {

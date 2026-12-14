@@ -78,9 +78,65 @@ const categories = ['All', 'Brakes', 'Wheels', 'Body']
 function getCurrentPage() {
   const hash = window.location.hash.slice(1)
   if (hash === '/about') return 'about'
+  if (hash === '/brand/yozma') return 'brand:yozma'
 
   const productMatch = hash.match(/^\/product\/(\d+)$/)
   return productMatch ? `product:${productMatch[1]}` : 'home'
+}
+
+function ProductGrid({ products: listedProducts, openProduct, addToCart }) {
+  return (
+    <div className="product-grid">
+      {listedProducts.map((product) => (
+        <article className="product-card" key={product.id}>
+          <div className="product-media">
+            <button
+              className="product-image"
+              aria-label={`View ${product.name}`}
+              onClick={() => openProduct(product)}
+            >
+              {product.badge && <span className="badge">{product.badge}</span>}
+              <img src={product.image} alt="" />
+            </button>
+            <button
+              className="quick-add"
+              aria-label={`Add ${product.name} to cart`}
+              onClick={() => addToCart(product)}
+            >
+              <Plus size={20} />
+            </button>
+          </div>
+          <div
+            className="product-info"
+            role="button"
+            tabIndex={0}
+            aria-label={`View ${product.name}`}
+            onClick={() => openProduct(product)}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault()
+                openProduct(product)
+              }
+            }}
+          >
+            <p>{product.category}</p>
+            <h3>{product.name}</h3>
+            <div className="product-bottom">
+              <div className="price">
+                <strong>${product.price}</strong>
+                {product.oldPrice && <del>${product.oldPrice}</del>}
+              </div>
+              {product.rating && (
+                <div className="rating" aria-label="4.9 out of 5 stars">
+                  <Star size={13} fill="currentColor" /> 4.9
+                </div>
+              )}
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  )
 }
 
 function getDefaultFinish(page) {
@@ -125,6 +181,9 @@ function App() {
       return categoryMatch && searchMatch
     })
   }, [activeCategory, search])
+  const yozmaProducts = products.filter((product) =>
+    product.name.toLowerCase().includes('yozma'),
+  )
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0)
   const cartTotal = cart.reduce(
@@ -255,6 +314,24 @@ function App() {
               </p>
             </article>
           </section>
+        ) : currentPage === 'brand:yozma' ? (
+          <section className="collection-page">
+            <nav className="product-breadcrumb" aria-label="Breadcrumb">
+              <a href="#/">Home</a>
+              <span aria-hidden="true">/</span>
+              <span>Yozma</span>
+            </nav>
+            <div className="collection-heading">
+              <p className="eyebrow dark">Bike collection</p>
+              <h1>Yozma parts</h1>
+              <p>Parts and upgrades made for your Yozma.</p>
+            </div>
+            <ProductGrid
+              products={yozmaProducts}
+              openProduct={openProduct}
+              addToCart={addToCart}
+            />
+          </section>
         ) : currentProduct ? (
           <section className="product-detail-page">
             <nav className="product-breadcrumb" aria-label="Breadcrumb">
@@ -341,6 +418,23 @@ function App() {
           <div><strong>Expert support</strong><span>Parts fitment guidance</span></div>
         </section>
 
+        <section className="brand-collections" aria-label="Shop by bike">
+          <a className="brand-collection-card" href="#/brand/yozma">
+            <img
+              src={`${import.meta.env.BASE_URL}hero-photo-hq.jpg`}
+              alt=""
+            />
+            <span className="brand-collection-shade" />
+            <span className="brand-collection-copy">
+              <span className="eyebrow">Shop by bike</span>
+              <strong>YOZMA</strong>
+              <span className="brand-collection-link">
+                Explore Yozma parts <ArrowRight size={17} />
+              </span>
+            </span>
+          </a>
+        </section>
+
         <section className="shop-section" id="shop">
           <div className="section-heading">
             <div>
@@ -362,56 +456,11 @@ function App() {
             ))}
           </div>
 
-          <div className="product-grid">
-            {visibleProducts.map((product) => (
-              <article className="product-card" key={product.id}>
-                <div className="product-media">
-                  <button
-                    className="product-image"
-                    aria-label={`View ${product.name}`}
-                    onClick={() => openProduct(product)}
-                  >
-                    {product.badge && <span className="badge">{product.badge}</span>}
-                    <img src={product.image} alt="" />
-                  </button>
-                  <button
-                    className="quick-add"
-                    aria-label={`Add ${product.name} to cart`}
-                    onClick={() => addToCart(product)}
-                  >
-                    <Plus size={20} />
-                  </button>
-                </div>
-                <div
-                  className="product-info"
-                  role="button"
-                  tabIndex={0}
-                  aria-label={`View ${product.name}`}
-                  onClick={() => openProduct(product)}
-                  onKeyDown={(event) => {
-                    if (event.key === 'Enter' || event.key === ' ') {
-                      event.preventDefault()
-                      openProduct(product)
-                    }
-                  }}
-                >
-                  <p>{product.category}</p>
-                  <h3>{product.name}</h3>
-                  <div className="product-bottom">
-                    <div className="price">
-                      <strong>${product.price}</strong>
-                      {product.oldPrice && <del>${product.oldPrice}</del>}
-                    </div>
-                    {product.rating && (
-                      <div className="rating" aria-label="4.9 out of 5 stars">
-                        <Star size={13} fill="currentColor" /> 4.9
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <ProductGrid
+            products={visibleProducts}
+            openProduct={openProduct}
+            addToCart={addToCart}
+          />
         </section>
 
         <section className="feature-section" id="parts">
