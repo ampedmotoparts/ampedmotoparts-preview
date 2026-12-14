@@ -48,13 +48,20 @@ const products = [
   },
   {
     id: 4,
-    name: 'Tech 5 Alloy Rims',
+    name: 'Yozma IN10 Supermoto Tires',
     category: 'Wheels',
-    price: 299,
-    oldPrice: 329,
-    badge: 'Sale',
-    rating: 4.9,
-    image: `${import.meta.env.BASE_URL}part-rims.svg`,
+    price: 250,
+    image: `${import.meta.env.BASE_URL}yozma-in10-supermoto-black.png`,
+    variants: [
+      {
+        name: 'Black',
+        image: `${import.meta.env.BASE_URL}yozma-in10-supermoto-black.png`,
+      },
+      {
+        name: 'Chrome',
+        image: `${import.meta.env.BASE_URL}yozma-in10-supermoto-chrome.png`,
+      },
+    ],
   },
 ]
 
