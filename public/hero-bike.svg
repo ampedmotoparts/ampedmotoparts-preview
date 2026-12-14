@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+  <title id="title">Animated electric dirt bike</title>
+  <desc id="desc">An animated side view of an Ultra Bee-inspired electric dirt bike.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#303236"/><stop offset="1" stop-color="#111214"/></linearGradient>
+    <linearGradient id="red" x2="1" y2="1"><stop stop-color="#f24b3d"/><stop offset="1" stop-color="#b9231e"/></linearGradient>
+    <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#d0d1d2"/><stop offset="1" stop-color="#575a5e"/></linearGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="1600" height="700" fill="url(#bg)"/>
+  <circle cx="1195" cy="400" r="220" fill="#ef3a2d" opacity=".07" filter="url(#glow)"/>
+  <path d="M0 570L1600 430V700H0Z" fill="#1b1c1f"/>
+  <path d="M0 606L1600 466" fill="none" stroke="#34363a" stroke-width="2" opacity=".5"/>
+  <ellipse cx="1150" cy="622" rx="480" ry="38" fill="#08090a" opacity=".8"/>
+
+  <g id="bike">
+    <!-- Knobby tires and rotating spoke assemblies -->
+    <g fill="#090a0b" stroke="#292b2e" stroke-width="17">
+      <circle cx="900" cy="515" r="118"/>
+      <circle cx="1400" cy="515" r="118"/>
+    </g>
+    <g fill="none" stroke="#44474b" stroke-width="3" opacity=".85">
+      <path d="M900 386v-9m0 276v-9m-129-129h-9m276 0h-9m-220-91-7-7m195 195-7-7m0-181 7-7m-195 195 7-7"/>
+      <path d="M1400 386v-9m0 276v-9m-129-129h-9m276 0h-9m-220-91-7-7m195 195-7-7m0-181 7-7m-195 195 7-7"/>
+    </g>
+    <g fill="#1a1b1e" stroke="#a3a6a8" stroke-width="5">
+      <circle cx="900" cy="515" r="76"/>
+      <circle cx="1400" cy="515" r="76"/>
+    </g>
+    <g fill="none" stroke="#73777b" stroke-width="4">
+      <g>
+        <path d="M900 440v150m-75-75h150m-53-53 106 106m0-106L822 568"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 900 515" to="360 900 515" dur="3s" repeatCount="indefinite"/>
+      </g>
+      <g>
+        <path d="M1400 440v150m-75-75h150m-53-53 106 106m0-106-106 106"/>
+        <animateTransform attributeName="transform" type="rotate" from="0 1400 515" to="360 1400 515" dur="3s" repeatCount="indefinite"/>
+      </g>
+    </g>
+    <circle cx="900" cy="515" r="16" fill="#d0d1d2"/>
+    <circle cx="1400" cy="515" r="16" fill="#d0d1d2"/>
+
+    <!-- Frame, swingarm, and suspension -->
+    <path d="M900 515L1092 452L1205 350L1400 515" fill="none" stroke="#55595d" stroke-width="20" stroke-linejoin="round"/>
+    <path d="M1092 452L1245 493L1400 515" fill="none" stroke="#111214" stroke-width="46" stroke-linecap="round"/>
+    <path d="M1064 453L1117 472L1043 536" fill="none" stroke="url(#metal)" stroke-width="17"/>
+    <path d="M1194 355L1301 478" fill="none" stroke="#b8babd" stroke-width="19"/>
+    <path d="M1212 364L1318 486" fill="none" stroke="#4b4e52" stroke-width="7"/>
+    <path d="M1197 354L1323 483" fill="none" stroke="#1b1c1f" stroke-width="4"/>
+
+    <!-- Battery, body plastics, and sharp enduro bodywork -->
+    <path d="M1070 432L1188 348L1298 371L1274 435L1181 490L1091 474Z" fill="url(#red)"/>
+    <path d="M1110 440L1187 383L1242 397L1193 455Z" fill="#222427" opacity=".9"/>
+    <path d="M1114 442L1186 388" fill="none" stroke="#f96b5e" stroke-width="5"/>
+    <path d="M1184 350L1268 325L1370 345L1310 378L1298 371Z" fill="#161719"/>
+    <path d="M1176 350L1110 245L1195 228L1272 325Z" fill="#26282b"/>
+    <path d="M1097 241L1193 222L1210 239L1111 262Z" fill="#d8d9da"/>
+    <path d="M1099 242L1193 226" stroke="#fff" stroke-width="4" opacity=".5"/>
+    <path d="M1103 267L1169 352" stroke="#ef3a2d" stroke-width="8"/>
+    <path d="M1295 328L1389 304L1424 311L1412 328L1337 349Z" fill="#e1e2e3"/>
+    <path d="M1355 310L1422 295" fill="none" stroke="#d3d4d5" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1416 295L1451 278" fill="none" stroke="#777b7e" stroke-width="8" stroke-linecap="round"/>
+    <path d="M1195 230L1241 210L1330 220L1362 242L1271 253Z" fill="#111214"/>
+    <path d="M1230 211L1310 204L1357 218" fill="none" stroke="#aaa" stroke-width="7" stroke-linecap="round"/>
+    <path d="M1180 354L1110 427" fill="none" stroke="#161719" stroke-width="11"/>
+    <path d="M1060 433L1090 425L1110 436L1098 453L1069 453Z" fill="#aeb0b2"/>
+    <path d="M1154 482L1226 484" stroke="#111214" stroke-width="15" stroke-linecap="round"/>
+    <path d="M1344 489L1415 491" stroke="#111214" stroke-width="15" stroke-linecap="round"/>
+    <path d="M1039 502L1084 502" stroke="#ef3a2d" stroke-width="7"/>
+    <path d="M1368 385L1404 411" fill="none" stroke="#ff473a" stroke-width="5" opacity=".9"/>
+    <text x="1144" y="431" fill="#f3f3f3" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="3" transform="rotate(-32 1144 431)">ULTRA BEE</text>
+    <text x="1203" y="459" fill="#fff" font-family="Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="2" transform="rotate(-32 1203 459)">ELECTRIC</text>
+
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 -4;0 0" dur="1.8s" repeatCount="indefinite"/>
+  </g>
+</svg>
