@@ -43,7 +43,7 @@ const products = [
     id: 3,
     name: 'Ultra Bee Brakes For Yozma IN10',
     category: 'Brakes',
-    price: 180,
+    price: 190,
     image: `${import.meta.env.BASE_URL}yozma-ultra-bee-brakes.png`,
   },
   {
