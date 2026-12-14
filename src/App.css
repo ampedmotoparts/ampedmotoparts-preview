@@ -363,28 +363,8 @@
   align-items: center;
   position: relative;
   overflow: hidden;
-  background: #17191b;
+  background: #000;
   color: white;
-}
-
-.brand-collection-card > img {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  inset: 0;
-  object-fit: cover;
-  object-position: center 42%;
-  transition: transform 450ms ease;
-}
-
-.brand-collection-card:hover > img {
-  transform: scale(1.025);
-}
-
-.brand-collection-shade {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(10, 10, 10, 0.88), rgba(10, 10, 10, 0.52) 48%, rgba(10, 10, 10, 0.08));
 }
 
 .brand-collection-copy {
@@ -1104,10 +1084,6 @@
 
   .brand-collection-card {
     min-height: 190px;
-  }
-
-  .brand-collection-shade {
-    background: linear-gradient(90deg, rgba(10, 10, 10, 0.83), rgba(10, 10, 10, 0.34));
   }
 
   .brand-collection-copy {

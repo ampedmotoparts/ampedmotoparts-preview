@@ -420,11 +420,6 @@ function App() {
 
         <section className="brand-collections" aria-label="Shop by bike">
           <a className="brand-collection-card" href="#/brand/yozma">
-            <img
-              src={`${import.meta.env.BASE_URL}hero-photo-hq.jpg`}
-              alt=""
-            />
-            <span className="brand-collection-shade" />
             <span className="brand-collection-copy">
               <span className="eyebrow">Shop by bike</span>
               <strong>YOZMA</strong>
