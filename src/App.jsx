@@ -87,7 +87,7 @@ const products = [
     id: 6,
     name: 'Ventus Controller Cover - Fits Surron LBX, Falcon Bikes, E-Ride Pro',
     category: 'Body',
-    collections: ['79bike-falcon'],
+    collections: ['79bike-falcon', 'eride-pro'],
     price: 65,
     image: `${import.meta.env.BASE_URL}ventus-controller-cover.png`,
   },
