@@ -17,6 +17,7 @@ const products = [
     id: 1,
     name: 'Metal Motor Cover For Yozma',
     category: 'Body',
+    collections: ['yozma'],
     price: 30,
     image: `${import.meta.env.BASE_URL}yozma-motor-cover-black.png`,
     variants: [
@@ -34,6 +35,7 @@ const products = [
     id: 2,
     name: 'Yozma IN10 Footlocks',
     category: 'Body',
+    collections: ['yozma'],
     price: 55,
     image: `${import.meta.env.BASE_URL}yozma-in10-footlocks-chrome.png`,
     variants: [
@@ -51,6 +53,7 @@ const products = [
     id: 3,
     name: 'Ultra Bee Brakes For Yozma IN10',
     category: 'Brakes',
+    collections: ['yozma'],
     price: 190,
     image: `${import.meta.env.BASE_URL}yozma-ultra-bee-brakes.png`,
   },
@@ -58,6 +61,7 @@ const products = [
     id: 4,
     name: 'Yozma IN10 Supermoto Tires',
     category: 'Wheels',
+    collections: ['yozma'],
     price: 250,
     image: `${import.meta.env.BASE_URL}yozma-in10-supermoto-black.png`,
     variants: [
@@ -75,8 +79,17 @@ const products = [
     id: 5,
     name: 'Ultra Bee OEM Brakes For E-Ride Pro',
     category: 'Brakes',
+    collections: ['eride-pro'],
     price: 250,
     image: `${import.meta.env.BASE_URL}eride-pro-ultra-bee-oem-brakes.png`,
+  },
+  {
+    id: 6,
+    name: 'Ventus Controller Cover - Fits Surron LBX, Falcon Bikes, E-Ride Pro',
+    category: 'Body',
+    collections: ['79bike-falcon'],
+    price: 65,
+    image: `${import.meta.env.BASE_URL}ventus-controller-cover.png`,
   },
 ]
 
@@ -88,6 +101,7 @@ function getCurrentPage() {
   if (hash === '/shop') return 'shop'
   if (hash === '/brand/yozma') return 'brand:yozma'
   if (hash === '/brand/eride-pro') return 'brand:eride-pro'
+  if (hash === '/brand/79bike-falcon') return 'brand:79bike-falcon'
 
   const productMatch = hash.match(/^\/product\/(\d+)$/)
   return productMatch ? `product:${productMatch[1]}` : 'home'
@@ -195,10 +209,13 @@ function App() {
     topRatedProducts.includes(product),
   )
   const yozmaProducts = products.filter((product) =>
-    product.name.toLowerCase().includes('yozma'),
+    product.collections.includes('yozma'),
   )
   const erideProProducts = products.filter((product) =>
-    product.name.toLowerCase().includes('e-ride pro'),
+    product.collections.includes('eride-pro'),
+  )
+  const falconProducts = products.filter((product) =>
+    product.collections.includes('79bike-falcon'),
   )
 
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0)
@@ -395,6 +412,24 @@ function App() {
               addToCart={addToCart}
             />
           </section>
+        ) : currentPage === 'brand:79bike-falcon' ? (
+          <section className="collection-page">
+            <nav className="product-breadcrumb" aria-label="Breadcrumb">
+              <a href="#/">Home</a>
+              <span aria-hidden="true">/</span>
+              <span>79Bike Falcon</span>
+            </nav>
+            <div className="collection-heading">
+              <p className="eyebrow dark">Bike collection</p>
+              <h1>79Bike Falcon parts</h1>
+              <p>Parts and upgrades for your 79Bike Falcon.</p>
+            </div>
+            <ProductGrid
+              products={falconProducts}
+              openProduct={openProduct}
+              addToCart={addToCart}
+            />
+          </section>
         ) : currentProduct ? (
           <section className="product-detail-page">
             <nav className="product-breadcrumb" aria-label="Breadcrumb">
@@ -498,6 +533,15 @@ function App() {
                 <strong>E-RIDE PRO</strong>
                 <span className="brand-collection-link">
                   Explore E-Ride Pro parts <ArrowRight size={17} />
+                </span>
+              </span>
+            </a>
+            <a className="brand-collection-card" href="#/brand/79bike-falcon">
+              <span className="brand-collection-copy">
+                <span className="eyebrow">Shop by bike</span>
+                <strong>79BIKE FALCON</strong>
+                <span className="brand-collection-link">
+                  Explore 79Bike Falcon parts <ArrowRight size={17} />
                 </span>
               </span>
             </a>
