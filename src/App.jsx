@@ -91,6 +91,24 @@ const products = [
     price: 65,
     image: `${import.meta.env.BASE_URL}ventus-controller-cover.png`,
   },
+  {
+    id: 7,
+    name: 'Motor Cover For 79Bike, Surron LBX, E-Ride Pro',
+    category: 'Body',
+    collections: ['79bike-falcon', 'eride-pro', 'surron-lbx'],
+    price: 60,
+    image: `${import.meta.env.BASE_URL}motor-cover-79bike-surron-eride-pro.png`,
+    variants: [
+      {
+        name: 'Black',
+        image: `${import.meta.env.BASE_URL}motor-cover-79bike-surron-eride-pro-black.png`,
+      },
+      {
+        name: 'Chrome',
+        image: `${import.meta.env.BASE_URL}motor-cover-79bike-surron-eride-pro-chrome.png`,
+      },
+    ],
+  },
 ]
 
 const categories = ['All', 'Brakes', 'Wheels', 'Body']
@@ -204,7 +222,12 @@ function App() {
       return categoryMatch && searchMatch
     })
   }, [activeCategory, search])
-  const topRatedProducts = products.slice(0, 4)
+  const topRatedProducts = [
+    products.find((product) => product.id === 1),
+    products.find((product) => product.id === 2),
+    products.find((product) => product.id === 4),
+    products.find((product) => product.id === 7),
+  ].filter(Boolean)
   const topRatedVisibleProducts = visibleProducts.filter((product) =>
     topRatedProducts.includes(product),
   )
