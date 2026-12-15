@@ -85,6 +85,7 @@ const categories = ['All', 'Brakes', 'Wheels', 'Body']
 function getCurrentPage() {
   const hash = window.location.hash.slice(1)
   if (hash === '/about') return 'about'
+  if (hash === '/shop') return 'shop'
   if (hash === '/brand/yozma') return 'brand:yozma'
   if (hash === '/brand/eride-pro') return 'brand:eride-pro'
 
@@ -189,6 +190,10 @@ function App() {
       return categoryMatch && searchMatch
     })
   }, [activeCategory, search])
+  const topRatedProducts = products.slice(0, 4)
+  const topRatedVisibleProducts = visibleProducts.filter((product) =>
+    topRatedProducts.includes(product),
+  )
   const yozmaProducts = products.filter((product) =>
     product.name.toLowerCase().includes('yozma'),
   )
@@ -268,7 +273,7 @@ function App() {
         </a>
 
         <nav className={menuOpen ? 'nav nav-open' : 'nav'}>
-          <a href="#shop">Shop <ChevronDown size={14} /></a>
+          <a href="#/shop">Shop <ChevronDown size={14} /></a>
           <a href="#parts">Parts</a>
           <a href="#/about" aria-current={currentPage === 'about' ? 'page' : undefined}>About</a>
         </nav>
@@ -324,6 +329,35 @@ function App() {
                 blocksflyerben on youtube!
               </p>
             </article>
+          </section>
+        ) : currentPage === 'shop' ? (
+          <section className="collection-page">
+            <nav className="product-breadcrumb" aria-label="Breadcrumb">
+              <a href="#/">Home</a>
+              <span aria-hidden="true">/</span>
+              <span>All parts</span>
+            </nav>
+            <div className="collection-heading">
+              <p className="eyebrow dark">Browse the collection</p>
+              <h1>All parts</h1>
+              <p>Explore every part and upgrade in the collection.</p>
+            </div>
+            <div className="category-tabs" aria-label="Product categories">
+              {categories.map((category) => (
+                <button
+                  key={category}
+                  className={activeCategory === category ? 'active' : ''}
+                  onClick={() => setActiveCategory(category)}
+                >
+                  {category}
+                </button>
+              ))}
+            </div>
+            <ProductGrid
+              products={visibleProducts}
+              openProduct={openProduct}
+              addToCart={addToCart}
+            />
           </section>
         ) : currentPage === 'brand:yozma' ? (
           <section className="collection-page">
@@ -476,7 +510,7 @@ function App() {
               <p className="eyebrow dark">The essentials</p>
               <h2>Top-rated parts</h2>
             </div>
-            <a href="#shop">View all <ArrowRight size={16} /></a>
+            <a href="#/shop">View all <ArrowRight size={16} /></a>
           </div>
 
           <div className="category-tabs" aria-label="Product categories">
@@ -492,7 +526,7 @@ function App() {
           </div>
 
           <ProductGrid
-            products={visibleProducts}
+            products={topRatedVisibleProducts}
             openProduct={openProduct}
             addToCart={addToCart}
           />
